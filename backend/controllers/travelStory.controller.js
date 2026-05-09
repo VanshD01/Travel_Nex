@@ -118,7 +118,7 @@ export const editTravelStory = async (req, res, next) => {
     const travelStory = await TravelStory.findOne({ _id: id, userId: userId })
 
     if (!travelStory) {
-      next(errorHandler(404, "Travel Story not found!"))
+      return next(errorHandler(404, "Travel Story not found!"))
     }
 
     const placeholderImageUrl = `http://localhost:3000/assets/placeholderImage.png`
@@ -148,7 +148,7 @@ export const deleteTravelStory = async (req, res, next) => {
     const travelStory = await TravelStory.findOne({ _id: id, userId: userId })
 
     if (!travelStory) {
-      next(errorHandler(404, "Travel Story not found!"))
+      return next(errorHandler(404, "Travel Story not found!"))
     }
 
     // delete travel story from the database
@@ -166,7 +166,7 @@ export const deleteTravelStory = async (req, res, next) => {
       const filePath = path.join(rootDir, "uploads", filename)
 
       // Check if the file exists before deleting
-      if (file.existsSync(filePath)) {
+      if (fs.existsSync(filePath)) {
         // delete the file
         await fs.promises.unlink(filePath) // delete the file asynchronously
       }

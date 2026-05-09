@@ -14,6 +14,7 @@ const AddEditTravelStory = ({
   type,
   onClose,
   getAllTravelStories,
+  onDeleteStory,
 }) => {
   const [visitedDate, setVisitedDate] = useState(storyInfo?.visitedDate || null)
   const [title, setTitle] = useState(storyInfo?.title || "")
@@ -54,7 +55,15 @@ const AddEditTravelStory = ({
         onClose()
       }
     } catch (error) {
-      console.log(error)
+      if (
+        error.response &&
+        error.response.data &&
+        error.response.data.message
+      ) {
+        setError(error.response.data.message)
+      } else {
+        setError("Something went wrong! Please try again.")
+      }
     }
   }
 
@@ -180,7 +189,7 @@ const AddEditTravelStory = ({
         <div>
           <div className="flex items-center gap-3 bg-cyan-50/50 p-2 rounded-l-lg">
             {type === "add" ? (
-              <button class="btn-small" onClick={handleAddOrUpdateClick}>
+              <button className="btn-small" onClick={handleAddOrUpdateClick}>
                 <IoMdAdd className="text-lg" /> ADD STORY
               </button>
             ) : (
@@ -189,13 +198,13 @@ const AddEditTravelStory = ({
                   <MdOutlineUpdate className="text-lg" /> UPDATE STORY
                 </button>
 
-                <button className="btn-small btn-delete">
+                <button className="btn-small btn-delete" onClick={onDeleteStory}>
                   <MdOutlineDeleteOutline className="text-lg" /> DELETE STORY
                 </button>
               </>
             )}
 
-            <button class="" onClick={onClose}>
+            <button className="" onClick={onClose}>
               <IoMdClose className="text-xl text-slate-400" />
             </button>
           </div>

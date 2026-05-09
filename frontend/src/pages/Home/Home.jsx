@@ -43,7 +43,7 @@ const Home = () => {
         setAllStories(response.data.stories)
       }
     } catch (error) {
-      console.log("Something went wrong. Please try again.")
+      toast.error("Failed to load stories. Please try again.")
     }
   }
 
@@ -72,7 +72,7 @@ const Home = () => {
         getAllTravelStories()
       }
     } catch (error) {
-      console.log("Something went wrong. Please try again.")
+      toast.error("Failed to update favourite. Please try again.")
     }
   }
 
@@ -93,7 +93,7 @@ const Home = () => {
         getAllTravelStories()
       }
     } catch (error) {
-      console.log("Something went wrong. Please try again.")
+      toast.error("Failed to delete story. Please try again.")
     }
   }
 
@@ -111,7 +111,7 @@ const Home = () => {
         setAllStories(response.data.stories)
       }
     } catch (error) {
-      console.log("Something went wrong. Please try again.")
+      toast.error("Search failed. Please try again.")
     }
   }
 
@@ -138,7 +138,7 @@ const Home = () => {
         }
       }
     } catch (error) {
-      console.log("Something went wrong. Please try again.")
+      toast.error("Filter failed. Please try again.")
     }
   }
 
@@ -252,6 +252,10 @@ const Home = () => {
             setOpenAddEditModal({ isShown: false, type: "add", data: null })
           }}
           getAllTravelStories={getAllTravelStories}
+          onDeleteStory={() => {
+            setOpenAddEditModal({ isShown: false, type: "add", data: null })
+            deleteTravelStory(openAddEditModal.data)
+          }}
         />
       </Modal>
 

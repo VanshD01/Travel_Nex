@@ -62,7 +62,7 @@ const ViewTravelStory = ({
 
         <div className="mt-4">
           <p className="text-sm text-slate-950 leading-6 text-justify whitespace-pre-line">
-            {storyInfo.story}
+            {storyInfo?.story}
           </p>
         </div>
       </div>

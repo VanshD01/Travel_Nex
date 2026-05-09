@@ -21,7 +21,7 @@ const fileFilter = (req, file, cb) => {
   }
 }
 
-// Initialize multer instance
-const upload = multer({ storage, fileFilter })
+// Initialize multer instance — 5MB file size cap
+const upload = multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024 } })
 
 export default upload

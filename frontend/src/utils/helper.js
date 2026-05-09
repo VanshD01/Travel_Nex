@@ -22,10 +22,10 @@ export const getInitials = (name) => {
 export const getEmptyCardMessage = (filterType) => {
   switch (filterType) {
     case "search":
-      return `Oops! No notes found!`
+      return `Oops! No stories found matching your search!`
 
     case "date":
-      return `No notes found in the given date range`
+      return `No stories found in the given date range`
 
     default:
       return `Begin your journey by sharing unforgettable travel stories! Click 'Add' to capture your thoughts, experiences and adventures. Start Now!`

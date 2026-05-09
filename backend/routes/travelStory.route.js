@@ -15,9 +15,9 @@ import upload from "../multer.js"
 
 const router = express.Router()
 
-router.post("/image-upload", upload.single("image"), imageUpload)
+router.post("/image-upload", verifyToken, upload.single("image"), imageUpload)
 
-router.delete("/delete-image", deleteImage)
+router.delete("/delete-image", verifyToken, deleteImage)
 
 router.post("/add", verifyToken, addTravelStory)
 

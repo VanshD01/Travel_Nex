@@ -13,7 +13,7 @@ import { fileURLToPath } from "url"
 dotenv.config()
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGO_URL)
   .then(() => {
     console.log("Database is connected")
   })
